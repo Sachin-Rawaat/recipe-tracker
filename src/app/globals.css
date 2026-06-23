@@ -24,3 +24,17 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+
+
+/* Next.js Turbopack dev indicator ko hide karne ke liye */
+nextjs-portal, 
+[data-nextjs-scroll-focus-boundary],
+.nextjs-static-indicator,
+#nextjs__container_build_error_label {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
