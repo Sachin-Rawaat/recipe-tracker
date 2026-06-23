@@ -77,7 +77,7 @@ export default function Home() {
 
   const handleDelete = async (id, e) => {
     e.stopPropagation();
-    if(!confirm("Uda dein bhai?")) return;
+    if (!confirm("Uda dein bhai?")) return;
     try {
       const res = await fetch('/api/recipes', {
         method: 'DELETE',
@@ -111,7 +111,7 @@ export default function Home() {
 
   return (
     <div style={{ maxWidth: '950px', width: '95%', margin: '40px auto', padding: '30px', backgroundColor: '#18100f', color: '#f7f4f3', borderRadius: '24px', fontFamily: 'sans-serif', boxShadow: '0 20px 50px rgba(0,0,0,0.7)', border: '1px solid #2c1a17' }}>
-      
+
       <h1 style={{ textAlign: 'center', color: '#f97316', fontSize: '38px', marginBottom: '5px', fontWeight: '800', letterSpacing: '0.5px', textShadow: '0 2px 10px rgba(249,115,22,0.2)' }}>✨ KITCHEN PORTAL</h1>
       <p style={{ textAlign: 'center', fontSize: '15px', color: '#a18276', marginTop: '0px', marginBottom: '35px' }}>Premium Live Recipe Cloud & Lounge</p>
 
@@ -120,7 +120,7 @@ export default function Home() {
           <span>🍽️</span> Diner Menu Mode
         </button>
         <button onClick={() => setUserRole('admin')} style={{ flex: 1, padding: '15px', fontSize: '16px', fontWeight: 'bold', borderRadius: '14px', cursor: 'pointer', border: 'none', backgroundColor: userRole === 'admin' ? '#e11d48' : '#2c1a17', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-          <span>👨‍🍳</span> Chef 
+          <span>👨‍🍳</span> Chef
         </button>
       </div>
 
@@ -206,7 +206,7 @@ export default function Home() {
       <h3 style={{ color: '#f7f4f3', fontSize: '24px', marginBottom: '20px', fontWeight: '700' }}>
         {isFiltering ? "🔍 Search Results" : "🌟 Top 3 Recipes"}
       </h3>
-      
+
       {displayedRecipes.length === 0 ? (
         <div style={{ textAlign: 'center', color: '#f7f4f3', backgroundColor: '#7f1d1d', padding: '35px', borderRadius: '18px', border: '1px dashed #ef4444', fontWeight: 'bold' }}>
           ❌ No matching gourmet items found.
@@ -217,7 +217,7 @@ export default function Home() {
             const img = recipe.image || `https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&auto=format&fit=crop&q=60&sig=${index}`;
             return (
               <div key={recipe._id} onClick={() => setSelectedRecipe(selectedRecipe?._id === recipe._id ? null : recipe)} style={{ minWidth: '300px', width: '300px', height: '230px', borderRadius: '18px', backgroundImage: `linear-gradient(to top, rgba(11,5,4,0.95), rgba(11,5,4,0.1)), url(${img})`, backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative', cursor: 'pointer', border: selectedRecipe?._id === recipe._id ? '3px solid #f97316' : '1px solid #3d2521', padding: '20px', boxSizing: 'border-box', flexShrink: 0 }}>
-                
+
                 <div style={{ position: 'absolute', top: '15px', left: '15px' }}>
                   <span style={{ fontSize: '11px', backgroundColor: '#ef4444', color: 'white', padding: '5px 12px', borderRadius: '8px', fontWeight: '900', letterSpacing: '1px', boxShadow: '0 2px 8px rgba(239,68,68,0.5)' }}>🔥 LATEST</span>
                 </div>
@@ -226,7 +226,7 @@ export default function Home() {
                   <span style={{ fontSize: '11px', backgroundColor: recipe.difficulty === 'Easy' ? '#15803d' : recipe.difficulty === 'Medium' ? '#a16207' : '#be123c', color: 'white', padding: '5px 10px', borderRadius: '12px', fontWeight: 'bold' }}>{recipe.difficulty}</span>
                   {userRole === 'admin' && <button onClick={(e) => handleDelete(recipe._id, e)} style={{ backgroundColor: '#e11d48', color: 'white', padding: '5px 10px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontSize: '11px', fontWeight: 'bold' }}>❌</button>}
                 </div>
-                
+
                 <div style={{ marginTop: '115px' }}>
                   <h4 style={{ margin: '0 0 6px 0', fontSize: '20px', color: '#ffffff', fontWeight: '700' }}>{recipe.recipeName}</h4>
                   <span style={{ fontSize: '13px', color: '#cbd5e1' }}>⏱️ Prep: {recipe.cookingTime} mins</span>
